@@ -2,18 +2,29 @@
 <html lang="cs">
 <head>
 <meta charset="utf-8">
-<title>Tlak odpružení – Strive:ON CF 9</title>
+<title>Tlak odpružení – moje kola</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Tlumení"><meta name="theme-color" content="#1d5c48">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Tlumení"><meta name="theme-color" content="#1f4fd8">
 <style>
-:root{--bg:#e9edeb;--card:#f8faf9;--ink:#16211d;--soft:#51605a;--line:#c3cdc8;--accent:#1d5c48;--on:#fff;--ring:#d9480f;--tube:#2b3833;--low:#8d9b95;--warn:#a32c0a;color-scheme:light;
+:root{--bg:#e8ecf3;--card:#fafbfd;--ink:#141b28;--soft:#4f5a6d;--line:#c5cddb;--accent:#1f4fd8;--on:#fff;--ring:#d9540b;--tube:#273044;--low:#8590a4;--warn:#b3122a;color-scheme:light;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111815;--card:#1a2420;--ink:#e8efeb;--soft:#a3b2ab;--line:#36453e;--accent:#7fd0b0;--on:#0d1512;--ring:#ff8250;--tube:#0a0f0d;--low:#5d6d66;--warn:#ff9d78;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#111815;--card:#1a2420;--ink:#e8efeb;--soft:#a3b2ab;--line:#36453e;--accent:#7fd0b0;--on:#0d1512;--ring:#ff8250;--tube:#0a0f0d;--low:#5d6d66;--warn:#ff9d78;color-scheme:dark}
+:root[data-bike="torque"]{--bg:#f3ece6;--card:#fdfbf9;--ink:#241912;--soft:#665448;--line:#dccdc1;--accent:#a8430a;--ring:#1766c9;--tube:#3b2c23;--low:#a08d80}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f141d;--card:#192130;--ink:#e8edf6;--soft:#a5b0c4;--line:#344058;--accent:#8fb4ff;--on:#0b1220;--ring:#ff9152;--tube:#080b12;--low:#5f6c85;--warn:#ff9aa6;color-scheme:dark}:root[data-bike="torque"]:not([data-theme="light"]){--bg:#17110d;--card:#251b15;--ink:#f5ece5;--soft:#c0ab9c;--line:#4d3b30;--accent:#ffab70;--on:#1f1005;--ring:#7db4ff;--tube:#0c0806;--low:#7d6858}}
+:root[data-theme="dark"]{--bg:#0f141d;--card:#192130;--ink:#e8edf6;--soft:#a5b0c4;--line:#344058;--accent:#8fb4ff;--on:#0b1220;--ring:#ff9152;--tube:#080b12;--low:#5f6c85;--warn:#ff9aa6;color-scheme:dark}
+:root[data-theme="dark"][data-bike="torque"]{--bg:#17110d;--card:#251b15;--ink:#f5ece5;--soft:#c0ab9c;--line:#4d3b30;--accent:#ffab70;--on:#1f1005;--ring:#7db4ff;--tube:#0c0806;--low:#7d6858}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.5 "Avenir Next","Segoe UI",Roboto,sans-serif}
-main{max-width:58rem;margin:auto;padding:1.5rem 1rem 3rem}
+html{font-size:clamp(15px,.35vw + 14px,19px);-webkit-text-size-adjust:100%;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 4.5rem)}
+main{max-width:100rem;margin:auto;padding:1.2rem max(1rem,env(safe-area-inset-right,0px)) 3rem max(1rem,env(safe-area-inset-left,0px))}
+.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:.6rem max(1rem,env(safe-area-inset-right,0px)) .6rem max(1rem,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line)}
+.tabs .seg{max-width:34rem;margin:auto}.tabs .seg span{font-weight:600}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+.panels{display:grid;gap:1rem;margin-top:1rem;align-items:start;grid-template-columns:repeat(auto-fit,minmax(min(100%,24rem),1fr))}
+.panels>.box{margin:0;min-width:0}
+@media (min-width:95rem){.panels{grid-template-columns:repeat(4,1fr)}}
+@media (min-width:60rem){.panels>.diary{grid-column:1/-1}.diary #list{display:grid;gap:0 2rem;grid-template-columns:repeat(auto-fill,minmax(24rem,1fr))}}
+@media (max-width:22rem){.top{gap:.7rem}.leg{flex-basis:3.4rem}.unit,section.box{padding:.9rem}.psi{font-size:2.5rem}.seg span{font-size:.88rem}}
 h1{font-size:1.7rem;line-height:1.15;margin:0 0 .3rem;letter-spacing:-.02em}
 h2{font-size:1.2rem;margin:0}h3{font-size:1rem;margin:1.2rem 0 .4rem}
 p{margin:.4rem 0;max-width:70ch}.soft{color:var(--soft);font-size:.92rem}
@@ -34,7 +45,7 @@ input[type=text]{width:100%;font:inherit;font-size:1.15rem;padding:.55rem .7rem;
 .psi{font-size:3rem;font-weight:700;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
 .psi small{font-size:1.1rem;font-weight:500;letter-spacing:0}
 dl{margin:.8rem 0 0;display:grid;grid-template-columns:auto 1fr;gap:.25rem .8rem}
-dt{color:var(--soft)}dd{margin:0;font-weight:600}
+dt{color:var(--soft)}dd{margin:0;font-weight:600;white-space:nowrap}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}.two label{font-size:.92rem}
 .out{margin-top:.8rem;padding-top:.7rem;border-top:1px solid var(--line);min-height:4.5rem}
 .out b{font-size:1.15rem}.warn{color:var(--warn);font-weight:600}
@@ -47,13 +58,22 @@ select,textarea{width:100%}button{cursor:pointer;font-weight:600}button.main{bac
 .acts{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.8rem}
 .tyre{font-size:2rem;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}.tyre small{font-size:1rem;font-weight:500}
 .entry{border-top:1px solid var(--line);padding:.9rem 0;overflow-wrap:anywhere}.entry p{white-space:pre-line}
+.lab{display:flex;align-items:center;gap:.4rem;margin-bottom:.35rem}.lab label{margin:0}
+button.q{position:relative;flex:none;width:1.3rem;height:1.3rem;padding:0;border-radius:50%;font-size:.82rem;line-height:1;font-weight:700;color:var(--accent);border-color:var(--accent);background:transparent;vertical-align:middle}
+button.q::after{content:"";position:absolute;inset:-.55rem}legend .q,dt .q{margin-left:.35rem}
+dialog{border:0;border-radius:12px;padding:1.3rem;width:min(30rem,calc(100vw - 2rem));max-height:80vh;overflow:auto;background:var(--card);color:var(--ink)}dialog::backdrop{background:rgb(0 0 0/.5)}
+dialog h3{margin:.9rem 0 .1rem}dialog p{margin:0}dialog button{margin-top:1.2rem;width:100%}
+.step{font-size:1rem;margin:1rem 0 .5rem;color:var(--accent)}.step+.top{margin-top:.5rem}.out .step{margin:0 0 .3rem}
+.two{align-items:end}.two>div{min-width:0}.two.up{align-items:start}
+@media (max-width:30rem){.unit .top{gap:.7rem}.unit .leg{flex-basis:3.2rem}dl{font-size:.92rem;gap:.35rem .5rem}dt .q{margin-left:.2rem;width:1.15rem;height:1.15rem}}
+.tabs .seg span::before{content:"";display:inline-block;width:.65rem;height:.65rem;border-radius:50%;margin-right:.5rem;background:#1f4fd8;box-shadow:0 0 0 2px var(--card)}.tabs input[value=torque]+span::before{background:#d2691e}
 #ring1,#ring2{transition:transform .25s}
 @media (prefers-reduced-motion:reduce){#ring1,#ring2{transition:none}}
 </style>
 </head>
-<body><main>
-<h1>Kolik nafoukat do Strive:ON CF 9</h1>
-<p class="soft">Model 2026: vidlice FOX 38 Performance Elite GRIP X2 (170 mm), tlumič FOX Float X2 Performance (230 × 65 mm).</p>
+<body><div class="tabs"><fieldset aria-label="Vyber kolo"><div class="seg"><label><input type="radio" name="bike" value="strive" checked><span>Strive:ON CF 9</span></label><label><input type="radio" name="bike" value="torque"><span>Torque CF 8</span></label></div></fieldset></div><main>
+<h1 id="title"></h1>
+<p id="desc" class="soft"></p><p class="soft">Nastavení se ukládá samo, pro každé kolo zvlášť.</p>
 
 <div class="setup">
 <div><label for="kg">Hmotnost s výbavou (kg)</label><input id="kg" type="text" inputmode="decimal" value="85"><p class="soft">Ty, helma, chrániče, boty, batoh a voda. Bez kola.</p></div>
@@ -62,177 +82,281 @@ select,textarea{width:100%}button{cursor:pointer;font-weight:600}button.main{bac
 <label><input type="radio" name="style" value="trail" checked><span>Trail</span></label>
 <label><input type="radio" name="style" value="live"><span>Živý trail</span></label>
 <label><input type="radio" name="style" value="hard"><span>Bikepark</span></label></div><p class="soft">Mění cílový sag, a tím i doladění tlaku. Živý trail navíc přidá 2 kliky pomalé komprese a o 1 klik zrychlí odskok.</p></fieldset>
-<fieldset><legend>Verze vidlice</legend><div class="seg">
-<label><input type="radio" name="fork" value="float" checked><span>FLOAT</span></label>
-<label><input type="radio" name="fork" value="ebike"><span>E-Bike+</span></label></div><p class="soft">Ověř na nálepce vidlice. E-Bike+ potřebuje vyšší tlak.</p></fieldset>
+<fieldset><legend id="fl"></legend><div class="seg" id="forks"></div><p id="fn" class="soft"></p></fieldset>
 </div>
 <p id="msg" class="warn" role="alert"></p>
 
 <div class="units">
-<div class="unit"><h2>Vidlice</h2><div class="top"><div class="leg"><svg viewBox="0 0 80 190" role="img" aria-label="Cílová poloha gumičky na vidlici"><rect x="26" y="0" width="28" height="140" fill="var(--tube)"/><rect x="18" y="140" width="44" height="50" rx="4" fill="var(--low)"/><g id="ring1"><rect x="21" y="134" width="38" height="6" rx="3" fill="var(--ring)"/></g></svg></div>
+<div class="unit"><h2>Vidlice</h2><h3 class="step" id="r1">Doporučený začátek</h3><div class="top"><div class="leg"><svg viewBox="0 0 80 190" role="img" aria-label="Cílová poloha gumičky na vidlici"><rect x="26" y="0" width="28" height="140" fill="var(--tube)"/><rect x="18" y="140" width="44" height="50" rx="4" fill="var(--low)"/><g id="ring1"><rect x="21" y="134" width="38" height="6" rx="3" fill="var(--ring)"/></g></svg></div>
 <div><div class="psi"><span id="p1"></span> <small>psi</small></div><div id="b1" class="soft"></div><dl id="d1"></dl></div></div>
-<h3>Doladění podle změřeného sagu</h3><div class="two"><div><label for="c1">Tlak teď (psi)</label><input id="c1" type="text" inputmode="decimal"></div><div><label for="s1">Sag (mm)</label><input id="s1" type="text" inputmode="decimal"></div></div><div class="out" id="o1" aria-live="polite"></div></div>
+<h3 class="step">Co mám na kole teď</h3><div class="two"><div><label for="c1">Nafoukáno (psi)</label><input id="c1" type="text" inputmode="decimal"></div><div><label for="s1">Naměřený sag (mm)</label><input id="s1" type="text" inputmode="decimal"></div></div><div class="out" id="o1" aria-live="polite"></div></div>
 
-<div class="unit"><h2>Tlumič</h2><div class="top"><div class="leg"><svg viewBox="0 0 80 190" role="img" aria-label="Cílová poloha gumičky na tlumiči"><rect x="30" y="0" width="20" height="140" fill="var(--tube)"/><rect x="12" y="140" width="56" height="50" rx="4" fill="var(--low)"/><g id="ring2"><rect x="25" y="134" width="30" height="6" rx="3" fill="var(--ring)"/></g></svg></div>
+<div class="unit"><h2>Tlumič</h2><h3 class="step" id="r2">Doporučený začátek</h3><div class="top"><div class="leg"><svg viewBox="0 0 80 190" role="img" aria-label="Cílová poloha gumičky na tlumiči"><rect x="30" y="0" width="20" height="140" fill="var(--tube)"/><rect x="12" y="140" width="56" height="50" rx="4" fill="var(--low)"/><g id="ring2"><rect x="25" y="134" width="30" height="6" rx="3" fill="var(--ring)"/></g></svg></div>
 <div><div class="psi"><span id="p2"></span> <small>psi</small></div><div id="b2" class="soft"></div><dl id="d2"></dl></div></div>
-<h3>Doladění podle změřeného sagu</h3><div class="two"><div><label for="c2">Tlak teď (psi)</label><input id="c2" type="text" inputmode="decimal"></div><div><label for="s2">Sag (mm)</label><input id="s2" type="text" inputmode="decimal"></div></div><div class="out" id="o2" aria-live="polite"></div></div>
+<h3 class="step">Co mám na kole teď</h3><div class="two"><div><label for="c2">Nafoukáno (psi)</label><input id="c2" type="text" inputmode="decimal"></div><div><label for="s2">Naměřený sag (mm)</label><input id="s2" type="text" inputmode="decimal"></div></div><div class="out" id="o2" aria-live="polite"></div></div>
 </div>
 
+<div class="panels">
 <section class="box"><h2>Moje kliky</h2><p class="soft">Kolik kliků od zavřené polohy máš nastaveno teď. Dokud je nezměníš, vidíš výchozí hodnoty. Pracuje s nimi pomocník i deník.</p>
 <div class="wide"><div><h3>Vidlice</h3><div class="grid"><div><label for="k_fl">Odskok pomalý</label><input id="k_fl" type="text" inputmode="decimal"></div><div><label for="k_fh">Odskok rychlý</label><input id="k_fh" type="text" inputmode="decimal"></div><div><label for="k_fc">Komprese pomalá</label><input id="k_fc" type="text" inputmode="decimal"></div><div><label for="k_fx">Komprese rychlá</label><input id="k_fx" type="text" inputmode="decimal"></div></div></div>
 <div><h3>Tlumič</h3><div class="grid"><div><label for="k_sl">Odskok</label><input id="k_sl" type="text" inputmode="decimal"></div><div><label for="k_sc">Komprese</label><input id="k_sc" type="text" inputmode="decimal"></div></div></div></div></section>
 
+<section class="box"><h2>Tokeny</h2><p class="soft">Objemové vložky ve vzduchové komoře. Víc tokenů znamená tužší konec zdvihu, začátek zůstane skoro stejný.</p>
+<div class="two up"><div><label for="tk_f">Vidlice (ks)</label><input id="tk_f" type="text" inputmode="numeric"><p id="tk_fn" class="soft"></p></div><div><label for="tk_s">Tlumič (<span id="tk_u"></span>)</label><input id="tk_s" type="text" inputmode="numeric" placeholder="Doplň"><p id="tk_sn" class="soft"></p></div></div>
+<p id="tk_w" class="warn" role="alert"></p>
+<p><b>Přidej</b>, když sag sedí, ale na velkých skocích dorážíš.</p><p><b>Uber</b>, když sag sedí, ale nikdy nevyužiješ celý zdvih.</p>
+<p class="soft">Měň po jednom kroku a pak znovu zkontroluj tlak a sag. Před otevřením komory vypusť všechen vzduch a postupuj podle návodu FOX. Když si nejsi jistý, nech to na servisu.</p></section>
+
 <section class="box"><h2>Co cítíš na trailu?</h2><div class="wide"><fieldset><legend>Kde</legend><div class="seg"><label><input type="radio" name="where" value="f" checked><span>Vidlice</span></label><label><input type="radio" name="where" value="s"><span>Zadek</span></label></div></fieldset><div><label for="feel">Co kolo dělá</label><select id="feel"></select></div></div>
-<div id="advice" aria-live="polite"></div><div class="acts"><button id="apply" class="main" type="button" hidden>Zapsat změnu do mých kliků</button></div></section>
+<div id="advice" aria-live="polite"></div><div class="acts"><button id="apply" class="main" type="button" hidden>Zapsat změnu</button><button id="apply2" type="button" hidden>Nepomohlo, měním token</button></div></section>
 
-<section class="box"><h2>Tlak v pláštích</h2><p class="soft">Pro 2,5" pláště z výroby: vpředu Maxxis Assegai EXO+, vzadu Minion DHR II DoubleDown.</p>
+<section class="box"><h2>Pláště</h2><h3 class="step">Co mám obuto</h3>
+<div class="two"><div><label for="tn_f">Přední plášť</label><input id="tn_f" type="text" maxlength="60" list="tl" placeholder="Značka, model, šířka"></div><div><label for="tn_r">Zadní plášť</label><input id="tn_r" type="text" maxlength="60" list="tl" placeholder="Značka, model, šířka"></div>
+<div><label for="tc_f">Kostra vpředu</label><select id="tc_f"><option value="t">Lehká (EXO, EXO+)</option><option value="d">Zesílená (DoubleDown)</option><option value="h">Sjezdová (DH)</option></select></div><div><label for="tc_r">Kostra vzadu</label><select id="tc_r"><option value="t">Lehká (EXO, EXO+)</option><option value="d">Zesílená (DoubleDown)</option><option value="h">Sjezdová (DH)</option></select></div></div><datalist id="tl"></datalist>
 <div class="wide"><fieldset><legend>Povrch</legend><div class="seg"><label><input type="radio" name="ground" value="wet"><span>Mokro</span></label><label><input type="radio" name="ground" value="dry" checked><span>Běžný</span></label><label><input type="radio" name="ground" value="rock"><span>Kameny</span></label></div></fieldset><fieldset><legend>Montáž</legend><div class="seg"><label><input type="radio" name="tube" value="no" checked><span>Bezduše</span></label><label><input type="radio" name="tube" value="yes"><span>S duší</span></label></div></fieldset></div>
-<div class="two"><div><div class="tyre"><span id="tfb"></span> <small>bar</small></div><div class="soft">Přední, <span id="tf"></span> psi</div></div><div><div class="tyre"><span id="trb"></span> <small>bar</small></div><div class="soft">Zadní, <span id="tr"></span> psi</div></div></div><p id="tnote" class="soft"></p></section>
+<h3 class="step" id="r3">Doporučený začátek</h3><div class="two"><div><div class="tyre"><span id="tfb"></span> <small>bar</small></div><div class="soft">Přední, <span id="tf"></span> psi</div></div><div><div class="tyre"><span id="trb"></span> <small>bar</small></div><div class="soft">Zadní, <span id="tr"></span> psi</div></div></div><p id="tnote" class="soft"></p><h3 class="step">Co mám na kole teď</h3><div class="two"><div><label for="jf">Vpředu (bar)</label><input id="jf" type="text" inputmode="decimal"></div><div><label for="jr">Vzadu (bar)</label><input id="jr" type="text" inputmode="decimal"></div></div></section>
 
-<section class="box"><h2>Deník nastavení</h2><p class="soft">Uloží tlaky a sag z doladění, tvoje kliky, pláště i styl.</p>
+<section class="box diary"><h2>Deník nastavení</h2><p class="soft">Uloží, co máš na kole teď: tlaky, sag, kliky, tokeny, pláště i styl. Každé kolo má vlastní záznamy.</p>
 <div class="wide"><div><label for="jn">Název</label><input id="jn" type="text" maxlength="80" placeholder="Bikepark, mokro"></div><div><label for="jt">Poznámka</label><textarea id="jt" rows="2" maxlength="600" placeholder="Jak to jelo a co příště změnit"></textarea></div></div>
-<div class="wide"><div class="grid"><div><label for="jf">Plášť vpředu (bar)</label><input id="jf" type="text" inputmode="decimal"></div><div><label for="jr">Plášť vzadu (bar)</label><input id="jr" type="text" inputmode="decimal"></div></div></div>
 <div class="acts"><button id="save" class="main" type="button" disabled>Uložit do deníku</button><button id="backup" type="button">Zálohovat</button><button id="restore" type="button">Obnovit ze souboru</button><input id="file" type="file" accept=".json,application/json" hidden></div><p id="off" class="soft">Připravuji offline režim…</p><p id="jmsg" class="soft" role="status">Načítám deník…</p><div id="list"></div></section>
 
+</div>
 <section class="info"><h2>Jak změřit sag</h2><ol>
-<li>Vypni motor. Otevři kompresi na vidlici i tlumiči.</li>
+<li>U e-kola vypni motor. Otevři kompresi na vidlici i tlumiči.</li>
 <li>Nafoukni výchozí tlak pumpičkou na tlumiče. Párkrát odpružení stlač a tlak zkontroluj.</li>
 <li>Ve výbavě se opři o zeď, zaujmi jízdní pozici a jemně zahoupej.</li>
 <li>V klidu na kole posuň gumičku k těsnění a opatrně sesedni, ať odpružení dál nestlačíš.</li>
 <li>Změř vzdálenost gumičky od těsnění. U tlumiče měř na jeho pístnici, ne zdvih kola.</li>
 <li>Uprav tlak a měření zopakuj.</li></ol>
 <p class="soft">Kliky počítej od úplně zavřené polohy: otoč po směru hodinových ručiček až na doraz, pak vracej zpět.</p>
-<p class="soft">Výchozí tlaky a kliky vycházejí z tabulek FOX pro rok 2026, převzatých ze suspendmtb.com. Sag podle stylu, kliky stylu Živý trail a doladění tlaku jsou orientační odhad, rozhoduje opakované měření. Maximum: vidlice 140 psi, tlumič 350 psi. Pokud je na dílu uvedeno jiné, platí údaj na dílu.</p><p class="soft">Rady pomocníka jsou běžná pravidla ladění. Pláště vycházejí z tabulky enduro-mtb.com, k ní je odhadem přičteno 0,2 bar za váhu e-kola. Spodní hranice 1,7 bar a horní 2,4 bar je doporučení Maxxis pro e-kola. Nikdy nepřekroč maximum na plášti ani na ráfku.</p></section>
+<p class="soft">Strive: tabulky FOX pro rok 2026 převzaté ze suspendmtb.com. Torque: vidlice podle ladicího návodu FOX 38 GRIP2, tlumič podle tabulky Float X2 2021–2025 ze suspendmtb.com. Sag podle stylu, kliky stylu Živý trail a doladění tlaku jsou orientační odhad, rozhoduje opakované měření.</p>
+<p class="soft">Maximum vidlice je u obou kol 140 psi, tlumiče 350 psi u Strive a 300 psi u Torque. Pokud je na dílu uvedeno jiné, platí údaj na dílu.</p>
+<p class="soft">Tlak plášťů vychází z tabulky enduro-mtb.com pro šířku kolem 2,4–2,5", u Strive je odhadem přičteno 0,2 bar za váhu e-kola. Rozsah podle Maxxis je 1,7–2,4 bar pro enduro e-kola a 1,4–2,4 bar pro enduro kola. Nikdy nepřekroč maximum na plášti ani na ráfku. Rady pomocníka jsou běžná pravidla ladění.</p>
+<p class="soft">Tokeny: maxima podle FOX. Tlumič u Strive používá vložky 1 a 2 cm³, u Torque vložky po 0,25 in³ (asi 4 cm³).</p><p class="soft">Verze 0.2</p></section>
 </main>
+<dialog id="help" aria-labelledby="ht"><h2 id="ht"></h2><h3>Co to je</h3><p id="h1"></p><h3>Proč to řešit</h3><p id="h2"></p><h3>Co se stane</h3><p id="h3"></p><button id="hc" class="main" type="button">Rozumím</button></dialog>
 <script>
 const $=i=>document.getElementById(i);
-const T={float:[72,76,80,84,89,93,97,102,106,110,114,119,123],ebike:[81,85,89,93,98,102,106,111,115,119,123,128,132]};
-const LSR=[9,8,7,7,7,7,6,5,4,3,3,2,1],HSR=[8,7,7,6,6,5,4,4,3,2,1,0,0];
-const SAG={soft:[20,30],trail:[18,28],live:[15,27],hard:[15,27]};
+const FLOAT=[72,76,80,84,89,93,97,102,106,110,114,119,123];
+const BIKES={
+strive:{title:'Kolik nafoukat do Strive:ON CF 9',desc:'Model 2026: vidlice FOX 38 Performance Elite GRIP X2 (170 mm), tlumič FOX Float X2 Performance (230 × 65 mm).',
+ fl:'Verze vidlice',fn:'Ověř na nálepce vidlice. E-Bike+ potřebuje vyšší tlak.',
+ forks:{float:['FLOAT',170,FLOAT,2,5],ebike:['E-Bike+',170,[81,85,89,93,98,102,106,111,115,119,123,128,132],3,5]},
+ lsr:[9,8,7,7,7,7,6,5,4,3,3,2,1],hsr:[8,7,7,6,6,5,4,4,3,2,1,0,0],stroke:65,max:350,tk:{max:16,step:2,unit:'cm³'},sag:{soft:[20,30],trail:[18,28],live:[15,27],hard:[15,27]},
+ shock:p=>[p<100?13:p>=280?3:12-Math.floor((p-100)/20),...(p<140?[11,13]:p<240?[9,10]:[7,8])],
+ tyre:3,low:25,lowText:'Podle hmotnosti by vyšlo i méně, ale Maxxis pro e-kola doporučuje aspoň 1,7 bar.',cas:['t','d']},
+torque:{title:'Kolik nafoukat do Torque CF 8',desc:'Model 2024: vidlice FOX 38 Performance Elite GRIP2, vzduchový tlumič FOX Float X2 (250 × 70 mm).',
+ fl:'Verze kola',fn:'Mullet má vpředu 29" kolo a vidlici 170 mm. Verze 27,5" má vidlici 180 mm.',
+ forks:{m170:['Mullet',170,FLOAT,2,5],m180:['27,5"',180,FLOAT,1,4]},
+ lsr:[9,8,7,7,6,6,5,4,4,3,2,2,1],hsr:[8,7,6,6,5,5,4,3,3,2,1,1,0],stroke:70,max:300,tk:{max:5,step:1,unit:'ks'},sag:{soft:[20,32],trail:[18,30],live:[15,28],hard:[15,28]},
+ shock:p=>{const i=Math.max(0,Math.min(21,Math.round(p/10)-9)),c=[16,16,15,15,14,14,13,13,12,11,10,9,8,7,6,5,4,2,2,2,1,1][i];return[[17,16,15,14,13,12,11,10,9,8,8,7,7,6,5,4,3,3,2,2,2,1][i],c,c+2]},
+ tyre:0,low:20,lowText:'Podle hmotnosti by vyšlo i méně, ale Maxxis pro enduro doporučuje aspoň 1,4 bar.',cas:['t','d']}};
+let cur='strive';const B=()=>BIKES[cur],travel=()=>B().forks[pick('fork')][1];
 const num=v=>{v=v.trim().replace(',','.');return /^\d+(\.\d+)?$/.test(v)?+v:NaN};
 const bar=p=>(p*0.0689476).toFixed(1).replace('.',',');
 const pick=n=>document.querySelector('input[name='+n+']:checked').value;
 const clicks=n=>n+' '+(n===1?'klik':n>1&&n<5?'kliky':'kliků');
 let rec=null;
 const live=()=>pick('style')==='live'?1:0;
-function shock(p){const l=live();return{r:(p<100?13:p>=280?3:12-Math.floor((p-100)/20))+l,c:p<140?(l?'9–11':'11–13'):p<240?(l?'7–8':'9–10'):(l?'5–6':'7–8')}}
-const rows=a=>a.map(([k,v])=>'<dt>'+k+'</dt><dd>'+v+'</dd>').join('');
+function shock(p){const l=live(),[a,b,c]=B().shock(p);return{r:a+l,c:Math.max(0,b-2*l)+'–'+Math.max(0,c-2*l)}}
+const qb=(k,l)=>'<button type="button" class="q" data-h="'+k+'" aria-label="Nápověda: '+l+'">?</button>';
+const rows=a=>a.map(([k,v,q])=>'<dt>'+k+qb(q,k)+'</dt><dd>'+v+'</dd>').join('');
+const mm=x=>Math.round(x);
 function tune(n,max,travel,pct,isShock){
+ // Prázdné pole se doplní doporučenou hodnotou až po opuštění
  const o=$('o'+n),sv=$('s'+n).value,p=num($('c'+n).value),s=num(sv),t=travel*pct/100;
- if(!sv.trim()){o.innerHTML='<span class="soft">Zadej změřený sag a ukážu, co s tlakem.</span>';return}
- if(!(p>0)||!(s>0)||s>=travel){o.innerHTML='<span class="warn">Zkontroluj hodnoty. Sag musí být mezi 0 a '+travel+' mm.</span>';return}
- if(p>max){o.innerHTML='<span class="warn">Tlak je nad maximem '+max+' psi. Upusť vzduch.</span>';return}
- const real='Naměřeno '+(s/travel*100).toFixed(0)+' %, cíl '+pct+' %.';
- if(Math.abs(s-t)<=travel*.01){o.innerHTML='<b>Sedí, nech to tak.</b><p class="soft">'+real+'</p>';return}
+ if(!sv.trim()){o.innerHTML='<h3 class="step">Co udělat</h3><span class="soft">Nafoukni doporučený tlak, změř sag a zapiš ho. Porovnám ho s cílem '+mm(t)+' mm.</span>';return}
+ if(!$('c'+n).value.trim()){o.innerHTML='<h3 class="step">Co udělat</h3><span class="soft">Zapiš, kolik máš nafoukáno.</span>';return}
+ if(!(p>0)||!(s>0)||s>=travel){o.innerHTML='<h3 class="step">Co udělat</h3><span class="warn">Zkontroluj hodnoty. Sag musí být mezi 0 a '+travel+' mm.</span>';return}
+ if(p>max){o.innerHTML='<h3 class="step">Co udělat</h3><span class="warn">Tlak je nad maximem '+max+' psi. Upusť vzduch.</span>';return}
+ const real='Naměřeno '+String(s).replace('.',',')+' mm ('+(s/travel*100).toFixed(0)+' %), cíl '+mm(t)+' mm ('+pct+' %).';
+ if(Math.abs(s-t)<=travel*.01){o.innerHTML='<h3 class="step">Co udělat</h3><b>Sedí, nech to tak.</b><p class="soft">'+real+'</p>';return}
  // Tlumený krok, nejvýš 10 % najednou
  let f=Math.min(1.1,Math.max(.9,Math.sqrt(s/t))),q=Math.round(p*f);
  if(q===Math.round(p))q+=s>t?1:-1;
  let w='';if(q>max){q=max;w='<p class="warn">Narazil jsi na maximum '+max+' psi. Výš nefoukej.</p>'}
  const d=Math.round(Math.abs(q-p));
- o.innerHTML=(d?'<b>'+(q>p?'Přifoukni':'Upusť')+' asi '+d+' psi, na '+q+' psi</b> ('+bar(q)+' bar)':'')+'<p class="soft">'+real+' Pak změř znovu.'+(isShock?' Odskok pro nový tlak: '+clicks(shock(q).r)+'.':'')+'</p>'+w;
+ o.innerHTML='<h3 class="step">Co udělat</h3>'+(d?'<b>'+(q>p?'Přifoukni':'Upusť')+' asi '+d+' psi, na '+q+' psi</b> ('+bar(q)+' bar)':'')+'<p class="soft">'+real+' Pak zapiš nový tlak, znovu změř sag a zapiš ho.'+(isShock?' Odskok pro nový tlak: '+clicks(shock(q).r)+'.':'')+'</p>'+w;
 }
 function calc(){
  const kg=num($('kg').value),ok=kg>=40&&kg<=150;
  $('msg').textContent=!ok?'Zadej hmotnost mezi 40 a 150 kg.':kg>113.4?'Tabulka FOX pro vidlici končí na 113 kg. Tlak vidlice ber jako minimum a dolaď ho podle sagu.':kg<54.4?'Tabulka FOX pro vidlici začíná na 54 kg. Začni na uvedeném tlaku a podle sagu spíš upouštěj.':'';
- const [a,b]=SAG[pick('style')];
+ const [a,b]=B().sag[pick('style')],tv=travel(),st=B().stroke;
  if(ok){
-  const lb=kg*2.20462,i=lb<130?0:Math.min(12,Math.floor((lb-120)/10)),p1=T[pick('fork')][i],p2=Math.min(350,Math.round(lb)),k=shock(p2);
+  const lb=kg*2.20462,i=lb<130?0:Math.min(12,Math.floor((lb-120)/10)),p1=B().forks[pick('fork')][2][i],p2=Math.min(B().max,Math.round(lb)),k=shock(p2);
   $('p1').textContent=p1;$('b1').textContent=bar(p1)+' bar';$('p2').textContent=p2;$('b2').textContent=bar(p2)+' bar';
-  $('c1').placeholder=p1;$('c2').placeholder=p2;
-  $('d1').innerHTML=rows([['Cílový sag',Math.round(170*a/100)+' mm ('+a+' %)'],['Odskok pomalý',clicks(LSR[i]+live())],['Odskok rychlý',clicks(HSR[i])],['Komprese pomalá',clicks(live()?8:10)],['Komprese rychlá','5 kliků']]);
-  $('d2').innerHTML=rows([['Cílový sag',Math.round(65*b/100)+' mm ('+b+' %)'],['Odskok',clicks(k.r)],['Komprese',k.c+' kliků']]);
-  rec={fl:LSR[i]+live(),fh:HSR[i],fc:live()?8:10,fx:5,sl:k.r,sc:+k.c.split('–')[1],kg};
-  for(const [n,p] of [[1,p1],[2,p2]])if(!$('c'+n).dataset.own)$('c'+n).value=p;
- }else rec=null;
- if(!ok)for(const n of [1,2]){$('p'+n).textContent='–';$('b'+n).textContent='';$('d'+n).innerHTML='';if(!$('c'+n).dataset.own)$('c'+n).value=''}
+  rec={fl:B().lsr[i]+live(),fh:B().hsr[i],fc:live()?8:10,fx:5,sl:k.r,sc:+k.c.split('–')[1],kg};
+  $('d1').innerHTML=rows([['Cílový sag',Math.round(tv*a/100)+' mm ('+a+' %)','sag'],['Odskok pomalý',clicks(rec.fl),'fl'],['Odskok rychlý',clicks(rec.fh),'fh'],['Komprese pomalá',clicks(rec.fc),'fc'],['Komprese rychlá','5 kliků','fx']]);
+  $('d2').innerHTML=rows([['Cílový sag',Math.round(st*b/100)+' mm ('+b+' %)','sag'],['Odskok',clicks(k.r),'sl'],['Komprese',k.c+' kliků','sc']]);
+  for(const [n,p] of [[1,p1],[2,p2]])own($('c'+n),p);
+ }else{rec=null;for(const n of [1,2]){$('p'+n).textContent='–';$('b'+n).textContent='';$('d'+n).innerHTML='';if(!$('c'+n).dataset.own)$('c'+n).value=''}}
  $('ring1').style.transform='translateY('+(-140*a/100)+'px)';$('ring2').style.transform='translateY('+(-140*b/100)+'px)';
- tune(1,140,170,a);tune(2,350,65,b,true);
- try{localStorage.setItem('strive',JSON.stringify({kg:$('kg').value,style:pick('style'),fork:pick('fork')}))}catch(e){}
+ tune(1,140,tv,a);tune(2,B().max,st,b,true);
 }
-try{const v=JSON.parse(localStorage.getItem('strive')||'null');if(v){$('kg').value=v.kg;for(const n of ['style','fork']){const e=document.querySelector('input[name='+n+'][value="'+v[n]+'"]');if(e)e.checked=true}}}catch(e){}
 for(const n of [1,2])$('c'+n).addEventListener('input',e=>{e.target.dataset.own=e.target.value.trim()?'1':''});
 
 // Kliky, pláště, pomocník
-const K=['fl','fh','fc','fx','sl','sc'],own=(e,v)=>{if(!e.dataset.own)e.value=v};
+const K=['fl','fh','fc','fx','sl','sc'],own=(e,v)=>{if(!e.dataset.own&&document.activeElement!==e)e.value=v};
 const N={fl:'pomalý odskok vidlice',fh:'rychlý odskok vidlice',fc:'pomalou kompresi vidlice',fx:'rychlou kompresi vidlice',sl:'odskok tlumiče',sc:'kompresi tlumiče'};
 // [text, příčina v sagu (1 moc tvrdé, -1 moc měkké, 0 neřešit), ovladač, změna kliků, proč, když nepomůže]
 const FEEL={f:[
 ['Drncá na kořenech a kamenech',1,'fx',2,'Rychlá komprese brání vidlici rychle uhnout.','Povol pomalý odskok o 1 klik.'],
 ['Potápí se při brzdění',-1,'fc',-2,'Pomalá komprese podrží předek výš.','Přidej 2–3 psi a znovu změř sag.'],
-['Doráží na velkých skocích',-1,'fx',-1,'Rychlá komprese zpomalí prudké stlačení.','Přidej jednu objemovou vložku.'],
-['Nevyužije celý zdvih',1,'fx',1,'Méně komprese pustí vidlici hlouběji.','Vyndej jednu objemovou vložku.'],
+['Doráží na velkých skocích',-1,'fx',-1,'Rychlá komprese zpomalí prudké stlačení.',''],
+['Nevyužije celý zdvih',1,'fx',1,'Méně komprese pustí vidlici hlouběji.',''],
 ['Poskakuje nebo klepe při vracení',0,'fl',-1,'Odskok je moc rychlý.','Přivři i rychlý odskok o 1 klik.'],
 ['V sérii nerovností se propadá a tuhne',0,'fl',2,'Odskok je pomalý a vidlice se nestíhá vracet.','Povol i rychlý odskok o 1 klik.'],
 ['Předek ztrácí přilnavost',1,'fc',2,'Méně komprese pomůže kolu kopírovat povrch.','Zkontroluj tlak v předním plášti.']],
 s:[
 ['Drncá na kořenech a kamenech',1,'sc',2,'Méně komprese pustí tlumič do pohybu dřív.','Povol odskok o 1 klik.'],
 ['Houpe se nebo propadá v klopenkách',-1,'sc',-2,'Komprese podrží zadek výš.','Přidej 5 psi a znovu změř sag.'],
-['Doráží na velkých skocích',-1,null,0,'Přidej do tlumiče jednu objemovou vložku. Konec zdvihu ztuhne a začátek zůstane citlivý. Drž se maxima vložek podle FOX.','Přidej 1–2 kliky komprese.'],
-['Nevyužije celý zdvih',1,'sc',2,'Méně komprese pustí tlumič hlouběji.','Vyndej jednu objemovou vložku.'],
+['Doráží na velkých skocích',-1,null,0,'Konec zdvihu ztuhne a začátek zůstane citlivý.','Přidej 1–2 kliky komprese.'],
+['Nevyužije celý zdvih',1,'sc',2,'Méně komprese pustí tlumič hlouběji.',''],
 ['Vykopává mě na skoku',0,'sl',-1,'Odskok je moc rychlý.','Přivři odskok o další klik.'],
 ['V sérii nerovností se propadá a tuhne',0,'sl',2,'Odskok je pomalý a zadek se nestíhá vracet.','Zkontroluj, jestli nemáš moc velký sag.'],
 ['Je líný, nechce se odlepit od země',-1,'sl',1,'Rychlejší odskok kolo oživí.','Přidej 2 kliky komprese.']]};
 const tbar=p=>(p*0.0689476).toFixed(2).replace('.',',');
 // Starší záznamy mají pláště v psi
 const toBar=x=>{const n=num(String(x||''));return n>8?tbar(n):x||''};
-let change=null;
+let change=null,change2=null;
+const TOK={f:{2:1,3:-1},s:{2:1,3:-1}};
+const lim=w=>w==='f'?{max:B().forks[pick('fork')][4],step:1,unit:'ks'}:B().tk;
+function tokens(){
+ const f=B().forks[pick('fork')],t=B().tk;own($('tk_f'),f[3]);
+ $('tk_fn').textContent='Z výroby '+f[3]+', maximum '+f[4]+'.';$('tk_u').textContent=t.unit;
+ $('tk_sn').textContent='Maximum '+t.max+' '+t.unit+'. Kolik jich tam máš, zjistíš otevřením komory nebo v servisu.';
+ const bad=w=>{const s=$('tk_'+w).value.trim(),n=num(s);return s&&(!Number.isInteger(n)||n>lim(w).max)};
+ $('tk_w').textContent=[bad('f')&&'Vidlice: zadej celé číslo od 0 do '+lim('f').max+'.',bad('s')&&'Tlumič: zadej celé číslo od 0 do '+t.max+'.'].filter(Boolean).join(' ');
+}
+function token(w,dir){
+ const L=lim(w),n=num($('tk_'+w).value),u=L.unit==='ks'?'1 token':L.step+' cm³ tokenů',to=n+dir*L.step;
+ if(isNaN(n))return{t:(dir>0?'Přidej ':'Uber ')+u+'. Doplň v části Tokeny, kolik jich máš, ať pohlídám maximum '+L.max+' '+L.unit+'.'};
+ if(to>L.max)return{t:'Tokeny už jsou na maximu nebo těsně pod ním, další nepřidávej. Přidej trochu tlaku.'};
+ if(to<0)return{t:'Tokeny už nemáš kde ubrat. Uber trochu tlaku.'};
+ return{t:(dir>0?'Přidej ':'Uber ')+u+', z '+n+' na '+to+' (maximum '+L.max+' '+L.unit+').',c:['tk_'+w,to]};
+}
 function fillFeel(){$('feel').innerHTML='<option value="">Vyber pocit</option>'+FEEL[pick('where')].map((x,i)=>'<option value="'+i+'">'+x[0]+'</option>').join('')}
 function advise(){
- change=null;$('apply').hidden=true;const o=$('advice'),v=$('feel').value,w=pick('where');
+ change=change2=null;$('apply').hidden=$('apply2').hidden=true;const o=$('advice'),v=$('feel').value,w=pick('where');
  if(v===''){o.innerHTML='<p class="soft">Dostaneš jednu změnu. Projeď s ní stejný úsek a porovnej.</p>';return}
- const [,cause,key,d,why,next]=FEEL[w][v],n=w==='f'?1:2,tr=n===1?170:65,s=num($('s'+n).value),pc=s/tr*100,t=SAG[pick('style')][n-1];
- if(cause&&s>0&&s<tr&&(cause>0?pc<t-2:pc>t+2)){o.innerHTML='<p><b>Nejdřív '+(cause>0?'upusť':'přidej')+' vzduch.</b></p><p>Máš sag '+pc.toFixed(0)+' % a cíl je '+t+' %. Řiď se doladěním výše a na kliky sahej, až bude sag sedět.</p>';return}
+ const [,cause,key,d,why,nx]=FEEL[w][v],tk=TOK[w][v]?token(w,TOK[w][v]):null,next=tk&&key?tk.t:nx,n=w==='f'?1:2,tr=n===1?travel():B().stroke,s=num($('s'+n).value),pc=s/tr*100,t=B().sag[pick('style')][n-1];
+ if(cause&&s>0&&s<tr&&(cause>0?pc<t-2:pc>t+2)){o.innerHTML='<p><b>Nejdřív '+(cause>0?'upusť':'přidej')+' vzduch.</b></p><p>Máš sag '+pc.toFixed(0)+' % a cíl je '+t+' %. Řiď se částí „Co udělat“ výše a na kliky sahej, až bude sag sedět.</p>';return}
  const hint=cause&&!(s>0)?'<p class="soft">Sag není zadaný. Změř ho, příčina může být v tlaku.</p>':'';
- if(!key){o.innerHTML='<p><b>'+why+'</b></p><p class="soft">Když to nepomůže: '+next+'</p>'+hint;return}
+ if(!key){if(tk.c){change=tk.c;$('apply').hidden=false}o.innerHTML='<p><b>'+tk.t+'</b></p><p>'+why+'</p><p class="soft">Když to nepomůže: '+next+'</p>'+hint;return}
  const cur=num($('k_'+key).value);
  if(isNaN(cur)){o.innerHTML='<p class="warn">Doplň svoje kliky výše.</p>';return}
  const to=Math.max(0,cur+d);
+ if(tk&&tk.c){change2=tk.c;$('apply2').hidden=false}
  if(to===cur){o.innerHTML='<p><b>Tenhle ovladač už je zavřený na doraz.</b></p><p>'+next+'</p>'+hint;return}
  o.innerHTML='<p><b>'+(d<0?'Přivři ':'Povol ')+N[key]+' o '+clicks(Math.abs(to-cur))+'</b>, z '+cur+' na '+to+'. Otáčej '+(d<0?'po':'proti')+' směru hodinových ručiček.</p><p>'+why+'</p><p class="soft">Když to nepomůže: '+next+'</p>'+hint;
- change=[key,to];$('apply').hidden=false;
+ change=['k_'+key,to];$('apply').hidden=false;
 }
+// Tlak podle kostry a hmotnosti (enduro-mtb.com), psi
+const CAS={t:{f:[18,19,20,22,24],r:[20,22,23,25,27]},d:{f:[16,17,18,21,22],r:[19,20,21,24,25]},h:{f:[14,16,17,18,20],r:[17,19,20,21,23]}};
 function tyres(){
- if(!rec){for(const i of ['tf','tr','tfb','trb'])$(i).textContent='–';$('tnote').textContent='';for(const i of ['jf','jr'])own($(i),'');return}
- const g=rec.kg,i=g<60?0:g<70?1:g<80?2:g<90?3:4,add=3+({wet:-1,dry:0,rock:2})[pick('ground')]+(pick('tube')==='yes'?3:0);
- const raw=[[18,19,20,22,24][i]+add,[19,20,21,24,25][i]+add],v=raw.map(x=>Math.min(35,Math.max(25,x)));
+ if(!rec){for(const i of ['tf','tr','tfb','trb'])$(i).textContent='–';$('tnote').textContent='';for(const i of ['jf','jr','tk_f','tk_s','tn_f','tn_r'])own($(i),'');return}
+ const g=rec.kg,i=g<60?0:g<70?1:g<80?2:g<90?3:4,add=B().tyre+({wet:-1,dry:0,rock:2})[pick('ground')]+(pick('tube')==='yes'?3:0);
+ const raw=['f','r'].map(w=>CAS[$('tc_'+w).value][w][i]+add),v=raw.map(x=>Math.min(35,Math.max(B().low,x)));
  $('tf').textContent=v[0];$('tr').textContent=v[1];$('tfb').textContent=tbar(v[0]);$('trb').textContent=tbar(v[1]);
- $('tnote').textContent=raw.some(x=>x<25)?'Podle hmotnosti by vyšlo i méně, ale Maxxis pro e-kola doporučuje aspoň 1,7 bar.':'Dolaďuj po 0,05 bar. Když plášť plave v zatáčkách nebo dorážíš na ráfek, přidej.';
+ $('tnote').textContent=raw.some(x=>x<B().low)?B().lowText:'Dolaďuj po 0,05 bar. Když plášť plave v zatáčkách nebo dorážíš na ráfek, přidej.';
  own($('jf'),tbar(v[0]));own($('jr'),tbar(v[1]));
 }
-function all(){calc();for(const k of K)own($('k_'+k),rec?rec[k]:'');tyres();advise()}
-for(const i of [...K.map(k=>'k_'+k),'jf','jr'])$(i).addEventListener('input',e=>{e.target.dataset.own=e.target.value.trim()?'1':''});
+function all(){calc();for(const k of K)own($('k_'+k),rec?rec[k]:'');tyres();tokens();advise();keep()}
+for(const i of [...K.map(k=>'k_'+k),'jf','jr','tk_f','tk_s','tn_f','tn_r'])$(i).addEventListener('input',e=>{e.target.dataset.own=e.target.value.trim()?'1':''});
 document.querySelectorAll('input[name=where]').forEach(e=>e.addEventListener('input',fillFeel));
 document.addEventListener('input',all);
-$('apply').onclick=()=>{if(!change)return;const e=$('k_'+change[0]),t=change[1];e.value=t;e.dataset.own='1';$('feel').value='';advise();$('advice').innerHTML='<p><b>Zapsáno: '+N[change?change[0]:e.id.slice(2)]+' '+clicks(t)+'.</b> Projeď stejný úsek a pak si nastavení ulož do deníku.</p>'};
-fillFeel();all();
+document.addEventListener('focusout',e=>{if(e.target.matches('input[inputmode]')&&!e.target.value.trim())setTimeout(all,250)});
+const write=c=>{if(!c)return;const [id,t]=c,e=$(id),L=id.startsWith('tk_')?lim(id.slice(3)):null;e.value=t;e.dataset.own='1';$('feel').value='';all();
+ $('advice').innerHTML='<p><b>Zapsáno: '+(L?'tokeny '+(id==='tk_f'?'vidlice':'tlumiče')+' '+t+' '+L.unit:N[id.slice(2)]+' '+clicks(t))+'.</b> '+(L?'Zkontroluj tlak a sag, pak projeď':'Projeď')+' stejný úsek a nastavení si ulož do deníku.</p>'};
+$('apply').onclick=()=>write(change);$('apply2').onclick=()=>write(change2);
+
+// Nápovědy: [název, co to je, proč, co se stane]
+const CL=' Počítá se od úplně zavřené polohy, tedy po směru hodinových ručiček na doraz a pak zpět.';
+const MINE=' Dokud pole nezměníš, je v něm doporučená hodnota.';
+const HELP={
+kg:['Hmotnost s výbavou','Kolik vážíš oblečený na jízdu, včetně helmy, chráničů, batohu a vody. Bez kola.','Odpružení nese tebe i výbavu. Když zadáš méně, vyjde tlak moc nízký.','Přepočítá se doporučený tlak, kliky odskoku a tlak v pláštích.'],
+style:['Styl jízdy','Jak má kolo jezdit, od pohodlného po tuhé do bikeparku.','Pohodlnější styl nechá kolo víc zanořit, tvrdší ho drží výš a líp podrží na skocích.','Změní se cílový sag. Doporučený tlak zůstane, protože vychází z hmotnosti. Živý trail upraví i kliky.'],
+rec:['Doporučený začátek','Tlak, na který kolo nafoukneš poprvé. U vidlice je z tabulky FOX, u tlumiče odpovídá tvé hmotnosti v librách.','Potřebuješ rozumný bod, od kterého začneš měřit.','Tohle číslo se nemění podle toho, co zapíšeš níž. O správném tlaku nakonec rozhodne změřený sag.'],
+sag:['Cílový sag','Sag je, o kolik se odpružení zanoří jen pod tvou vahou. Tohle je hodnota, které chceš dosáhnout.','Moc malý sag znamená tvrdé kolo s horší přilnavostí. Moc velký znamená, že se propadá a doráží.','Aplikace s ním porovná sag, který naměříš. Změníš ho stylem jízdy.'],
+c:['Nafoukáno','Tlak, který máš na kole opravdu, podle pumpičky na tlumiče.'+MINE,'Rada vychází ze skutečného tlaku. Se špatným číslem by poradila špatně.','V části Co udělat uvidíš, na kolik psi máš tlak změnit. Doporučený začátek nahoře zůstane stejný.'],
+s:['Naměřený sag','Vzdálenost gumičky od těsnění v milimetrech, když ses na kole usadil a opatrně slezl. Postup je dole na stránce.','Jen podle něj se pozná, jestli tlak sedí právě tobě.','Porovná se s cílovým sagem. Je větší? Přifoukneš. Je menší? Upustíš. Po změně tlaku ho změř a zapiš znovu.'],
+fl:['Pomalý odskok vidlice','Jak rychle se vidlice vrací po pomalém stlačení, třeba v zatáčce nebo po odrazu.'+CL,'Moc rychlý odskok poskakuje, moc pomalý se nestíhá vracet.','Méně kliků vracení zpomalí, víc kliků ho zrychlí.'],
+fh:['Rychlý odskok vidlice','Jak rychle se vidlice vrací po velkém stlačení, třeba po dopadu.'+CL,'Drží předek pod kontrolou po velkých ranách.','Méně kliků vracení zpomalí, víc kliků ho zrychlí.'],
+fc:['Pomalá komprese vidlice','Jak moc se vidlice brání pomalému stlačení při brzdění a v klopenkách.'+CL,'Určuje, jestli se předek při brzdění potápí.','Méně kliků drží předek výš, víc kliků přidá citlivost a přilnavost.'],
+fx:['Rychlá komprese vidlice','Jak moc se vidlice brání prudkým ranám na kořenech, kamenech a dopadech.'+CL,'Určuje, jestli vidlice drncá, nebo naopak doráží.','Méně kliků brání dorážení, víc kliků zjemní rány.'],
+sl:['Odskok tlumiče','Jak rychle se zadek vrací po stlačení.'+CL+' Doporučení závisí na tlaku.','Moc rychlý tě na skoku vykopne, moc pomalý se v sérii ran propadá.','Méně kliků vracení zpomalí, víc kliků ho zrychlí.'],
+sc:['Komprese tlumiče','Jak moc se zadek brání pomalému stlačení při šlapání a v klopenkách.'+CL,'Určuje, jestli se kolo houpe, nebo drží oporu.','Méně kliků přidá oporu, víc kliků přidá citlivost.'],
+tkf:['Tokeny ve vidlici','Kolik objemových vložek je ve vzduchové komoře vidlice. Předvyplněný je počet z výroby.','Mění, jak moc vidlice ztuhne na konci zdvihu.','Aplikace pohlídá maximum a pomocník poradí, kdy token přidat nebo ubrat. Doporučený tlak se nezmění.'],
+tks:['Tokeny v tlumiči','Kolik objemových vložek je ve vzduchové komoře tlumiče. U Strive se počítá objem v cm³, u Torque kusy.','Mění, jak moc zadek ztuhne na konci zdvihu.','Bez vyplnění nepohlídám maximum. Když počet neznáš, nech pole prázdné.'],
+where:['Kde to cítíš','Jestli problém vnímáš v řídítkách, nebo pod nohama a sedlem.','Vidlice a tlumič se ladí zvlášť a mají jiné ovladače.','Změní se nabídka pocitů.'],
+feel:['Co kolo dělá','Pocit z jízdy, který nejlíp sedí.','Nemusíš vědět, který ovladač za to může.','Dostaneš jednu změnu. Když je zadaný sag mimo cíl, pošlu tě nejdřív upravit tlak. Tlačítkem si změnu zapíšeš, na kole ji ale musíš udělat sám.'],
+ground:['Povrch','Po čem pojedeš.','V mokru pomůže měkčí plášť, na kamenech tvrdší chrání ráfek.','Mokro tlak o kousek sníží, Kameny ho zvýší.'],
+tube:['Montáž pláště','Jestli jezdíš bezduše s tmelem, nebo s duší.','Duši při nízkém tlaku snadno prorazíš o ráfek.','S duší se doporučený tlak zvýší asi o 0,2 bar.'],
+jn:['Název záznamu','Krátké jméno, podle kterého nastavení poznáš.','Příště ho rychle najdeš, třeba podle místa nebo počasí.','Zobrazí se v seznamu níž. Tlačítkem Načíst si nastavení vrátíš do aplikace.'],
+jt:['Poznámka','Jak kolo jelo a co chceš příště zkusit.','Samotná čísla ti po měsíci neřeknou, jestli to bylo dobré.','Uloží se k záznamu. Na výpočty nemá vliv.'],
+tn:['Jaký máš plášť','Značka, model a šířka, třeba Maxxis Assegai 2,5. Napiš cokoli, podle čeho ho poznáš.','Pláště se mění a za pár měsíců si nevzpomeneš, s čím jsi jel.','Uloží se do deníku. Jednou uložené názvy ti aplikace příště nabídne. Tlak se podle názvu nemění, ten řídí kostra.'],
+tc:['Kostra pláště','Jak pevné má plášť boky. Lehká je třeba Maxxis EXO a EXO+ nebo Schwalbe Super Trail. Zesílená je DoubleDown nebo Super Gravity. Sjezdová je DH.','Pevnější kostra podrží i s nižším tlakem, lehká potřebuje víc.','Změní se doporučený tlak. Když si nejsi jistý, vyber lehkou, vyjde bezpečnější vyšší tlak.'],
+tyre:['Nafoukáno v plášti','Tlak, který máš v plášti opravdu.'+MINE,'Ať v deníku najdeš, s čím jsi jel.','Jen se uloží do deníku. Na odpružení ani na doporučení nemá vliv.']};
+const FORKH={strive:['Verze vidlice','FOX 38 se dělá ve verzi FLOAT a ve zpevněné verzi E-Bike+. Poznáš ji podle nálepky.','Každá má jinou tabulku tlaků.','E-Bike+ zvýší doporučený tlak vidlice asi o 9 psi a změní počet tokenů z výroby.'],
+torque:['Verze kola','Mullet má vpředu 29" kolo a vidlici 170 mm. Druhá verze má obě kola 27,5" a vidlici 180 mm.','Cílový sag v mm závisí na zdvihu vidlice.','Změní se cílový sag v mm a počet tokenů ve vidlici.']};
+const LAB={kg:'kg',c1:'c',c2:'c',s1:'s',s2:'s',k_fl:'fl',k_fh:'fh',k_fc:'fc',k_fx:'fx',k_sl:'sl',k_sc:'sc',tk_f:'tkf',tk_s:'tks',feel:'feel',jn:'jn',jt:'jt',jf:'tyre',jr:'tyre',tn_f:'tn',tn_r:'tn',tc_f:'tc',tc_r:'tc'};
+for(const id in LAB){const l=document.querySelector('label[for='+id+']'),w=document.createElement('div');w.className='lab';l.replaceWith(w);w.append(l);w.insertAdjacentHTML('beforeend',qb(LAB[id],HELP[LAB[id]][0]))}
+for(const n of ['style','where','ground','tube'])document.querySelector('input[name='+n+']').closest('fieldset').querySelector('legend').insertAdjacentHTML('beforeend',qb(n,HELP[n][0]));
+for(const i of ['r1','r2'])$(i).insertAdjacentHTML('beforeend',' '+qb('rec',HELP.rec[0]));
+document.addEventListener('click',e=>{const q=e.target.closest('.q');if(!q)return;const x=q.dataset.h==='fork'?FORKH[cur]:HELP[q.dataset.h];
+ $('ht').textContent=x[0];for(const i of [1,2,3])$('h'+i).textContent=x[i];$('help').showModal();$('help').scrollTop=0});
+$('hc').onclick=()=>$('help').close();$('help').addEventListener('click',e=>{if(e.target===$('help')){const b=$('help').getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)$('help').close()}});
+
+// Průběžné nastavení, zvlášť pro každé kolo
+const OWN=['c1','c2',...K.map(k=>'k_'+k),'jf','jr','tk_f','tk_s','tn_f','tn_r'];
+let mem={bike:'strive',b:{}};
+try{const m=JSON.parse(localStorage.getItem('kola')||'null');if(m&&m.b)mem=m;else{const o=JSON.parse(localStorage.getItem('strive')||'null');if(o)mem.b.strive={kg:o.kg,style:o.style,fork:o.fork}}}catch(e){}
+function keep(){
+ mem.bike=cur;mem.b[cur]={kg:$('kg').value,style:pick('style'),fork:pick('fork'),ground:pick('ground'),tube:pick('tube'),tc_f:$('tc_f').value,tc_r:$('tc_r').value,s1:$('s1').value,s2:$('s2').value,own:Object.fromEntries(OWN.filter(f=>$(f).dataset.own).map(f=>[f,$(f).value]))};
+ try{localStorage.setItem('kola',JSON.stringify(mem))}catch(e){}
+}
+const check=(n,v,d)=>{const l=[...document.querySelectorAll('input[name='+n+']')];(l.find(e=>e.value===v)||l.find(e=>e.value===d)||l[0]).checked=true};
+function show(b){
+ const prev=$('kg').value;cur=BIKES[b]?b:'strive';const c=B(),m=mem.b[cur]||{kg:prev};
+ check('bike',cur);$('title').textContent=c.title;$('desc').textContent=c.desc;$('fl').innerHTML=c.fl+qb('fork',c.fl);document.documentElement.dataset.bike=cur;const tc=document.querySelector('meta[name=theme-color]');if(tc)tc.content=cur==='torque'?'#a8430a':'#1f4fd8';$('fn').textContent=c.fn;
+ $('forks').innerHTML=Object.entries(c.forks).map(([v,f])=>'<label><input type="radio" name="fork" value="'+v+'"><span>'+f[0]+'</span></label>').join('');
+ check('fork',m.fork);check('style',m.style,'trail');check('ground',m.ground,'dry');check('tube',m.tube,'no');
+ $('kg').value=m.kg||'';$('s1').value=m.s1||'';['f','r'].forEach((w,i)=>$('tc_'+w).value=CAS[m['tc_'+w]]?m['tc_'+w]:c.cas[i]);$('s2').value=m.s2||'';
+ for(const f of OWN){const v=(m.own||{})[f];$(f).value=v||'';$(f).dataset.own=v?'1':''}
+ $('feel').value='';
+}
+document.querySelectorAll('input[name=bike]').forEach(e=>e.addEventListener('input',()=>{show(e.value);draw()}));
+let entries=[],ready=false;
+fillFeel();show(mem.bike);all();
 
 // Deník: soukromé úložiště uživatele, jinak jen tento prohlížeč
-const FIELDS=['c1','s1','c2','s2',...K.map(k=>'k_'+k),'jf','jr'];
-let col=null,entries=[],ready=false;
+const FIELDS=['c1','s1','c2','s2',...K.map(k=>'k_'+k),'jf','jr','tk_f','tk_s','tn_f','tn_r'];
+let col=null;
 const J='strive-denik',msg=t=>$('jmsg').textContent=t;
 const readLocal=()=>{try{return JSON.parse(localStorage.getItem(J)||'[]')}catch(e){return[]}};
 const writeLocal=l=>{try{localStorage.setItem(J,JSON.stringify(l));return true}catch(e){return false}};
 const el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
 const ST={soft:'Pohodlí',trail:'Trail',live:'Živý trail',hard:'Bikepark'};
 function draw(){
- const L=$('list');L.replaceChildren();
- for(const x of [...entries].sort((a,b)=>(b.at||0)-(a.at||0))){
+ $('tl').replaceChildren(...[...new Set(entries.flatMap(x=>[x.v?.tn_f,x.v?.tn_r]).filter(Boolean))].map(t=>{const o=el('option');o.value=t;return o}));
+ const L=$('list'),mine=entries.filter(x=>(x.bike||'strive')===cur);L.replaceChildren();
+ for(const x of mine.sort((a,b)=>(b.at||0)-(a.at||0))){
   const v=x.v||{},q=k=>v[k]||'–',d=el('div',null,'entry');
   d.append(el('b',x.name||'Bez názvu'),el('div',(x.at?new Date(x.at).toLocaleDateString('cs-CZ',{day:'2-digit',month:'2-digit',year:'numeric'}).replace(/\s/g,''):'')+' · '+(ST[x.style]||'')+' · '+(x.kg||'–')+' kg','soft'));
-  d.append(el('div','Vidlice: '+q('c1')+' psi, sag '+q('s1')+' mm, odskok '+q('k_fl')+'/'+q('k_fh')+', komprese '+q('k_fc')+'/'+q('k_fx')),el('div','Tlumič: '+q('c2')+' psi, sag '+q('s2')+' mm, odskok '+q('k_sl')+', komprese '+q('k_sc')),el('div','Pláště: '+(toBar(v.jf)||'–')+' / '+(toBar(v.jr)||'–')+' bar'));
+  d.append(el('div','Vidlice: '+q('c1')+' psi, sag '+q('s1')+' mm, odskok '+q('k_fl')+'/'+q('k_fh')+', komprese '+q('k_fc')+'/'+q('k_fx')),el('div','Tlumič: '+q('c2')+' psi, sag '+q('s2')+' mm, odskok '+q('k_sl')+', komprese '+q('k_sc')),el('div','Tokeny: vidlice '+q('tk_f')+' ks, tlumič '+q('tk_s')+' '+B().tk.unit),el('div','Pláště: vpředu '+(v.tn_f?v.tn_f+', ':'')+(toBar(v.jf)||'–')+' bar, vzadu '+(v.tn_r?v.tn_r+', ':'')+(toBar(v.jr)||'–')+' bar'));
   if(x.note)d.append(el('p',x.note));
   const a=el('div',null,'acts'),u=el('button','Načíst'),z=el('button','Smazat');u.type=z.type='button';
   u.onclick=()=>{$('kg').value=x.kg||'';for(const n of ['style','fork']){const e=[...document.querySelectorAll('input[name='+n+']')].find(e=>e.value===x[n]);if(e)e.checked=true}
-   for(const f of FIELDS){$(f).value=f==='jf'||f==='jr'?toBar(v[f]):v[f]||'';$(f).dataset.own=v[f]?'1':''}all();msg('Načteno: '+(x.name||'Bez názvu'));scrollTo({top:0})};
+   for(const w of ['tc_f','tc_r'])if(CAS[x[w]])$(w).value=x[w];for(const f of FIELDS){$(f).value=f==='jf'||f==='jr'?toBar(v[f]):v[f]||'';$(f).dataset.own=v[f]?'1':''}all();msg('Načteno: '+(x.name||'Bez názvu'));scrollTo({top:0})};
   z.onclick=async()=>{if(!z.dataset.sure){z.dataset.sure='1';z.textContent='Opravdu smazat?';setTimeout(()=>{delete z.dataset.sure;z.textContent='Smazat'},4000);return}
    z.disabled=true;try{if(col)await col.doc(x.id).delete();else{const l=readLocal().filter(y=>y.id!==x.id);if(!writeLocal(l))throw 0;entries=l;draw()}msg('Smazáno.')}catch(e){z.disabled=false;msg('Smazání se nepovedlo. Zkus to znovu.')}};
   a.append(u,z);d.append(a);L.append(d);
  }
- if(ready&&!entries.length)L.append(el('p','Zatím tu nic není. Ulož první nastavení po jízdě.','soft'));
+ if(ready&&!mine.length)L.append(el('p','U tohoto kola zatím nic není. Ulož první nastavení po jízdě.','soft'));
 }
 $('save').onclick=async()=>{
  const b=$('save');if(!rec){msg('Nejdřív zadej platnou hmotnost.');return}
- const e={name:$('jn').value.trim()||'Nastavení',note:$('jt').value.trim(),at:Date.now(),kg:$('kg').value.trim(),style:pick('style'),fork:pick('fork'),v:Object.fromEntries(FIELDS.map(f=>[f,$(f).value.trim()]))};
+ const e={name:$('jn').value.trim()||'Nastavení',note:$('jt').value.trim(),at:Date.now(),bike:cur,kg:$('kg').value.trim(),style:pick('style'),fork:pick('fork'),tc_f:$('tc_f').value,tc_r:$('tc_r').value,v:Object.fromEntries(FIELDS.map(f=>[f,$(f).value.trim()]))};
  b.disabled=true;msg('Ukládám…');
  try{if(col)await col.add(e);else{e.id='l'+e.at;const l=[...readLocal(),e];if(!writeLocal(l))throw 0;entries=l;draw()}
   $('jn').value='';$('jt').value='';msg(col?'Uloženo.':'Uloženo v zařízení.')}

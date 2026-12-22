@@ -1,12 +1,12 @@
 {
- "name": "Tlak odpružení – Strive:ON CF 9",
+ "name": "Tlak odpružení – moje kola",
  "short_name": "Tlumení",
  "lang": "cs",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
- "background_color": "#e9edeb",
- "theme_color": "#1d5c48",
+ "background_color": "#e8ecf3",
+ "theme_color": "#1f4fd8",
  "icons": [
   {
    "src": "icon-192.png",
